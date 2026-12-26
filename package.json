@@ -12,6 +12,9 @@
 		"check": "biome check --write ."
 	},
 	"private": true,
+	"engines": {
+		"node": ">=24"
+	},
 	"dependencies": {
 		"@hono/vite-ssg": "^0.1.2",
 		"hono": "^4.13.27",
