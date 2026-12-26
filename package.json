@@ -28,5 +28,10 @@
 		"tailwindcss": "^4.3.5",
 		"vite": "^6.4.6",
 		"wrangler": "^4.176.0"
+	},
+	"overrides": {
+		"semver@7": "7.8.6",
+		"brace-expansion@1": "1.1.22",
+		"brace-expansion@2": "2.1.8"
 	}
 }
