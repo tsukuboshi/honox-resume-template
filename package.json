@@ -33,6 +33,7 @@
 		"semver@7": "7.8.6",
 		"brace-expansion@1": "1.1.22",
 		"@hono/node-server": "2.1.13",
-		"minimatch@9": "11.0.18"
+		"minimatch@9": "11.0.18",
+		"zod@3": "4.6.7"
 	}
 }
