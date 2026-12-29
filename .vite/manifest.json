@@ -1,17 +1,17 @@
 {
-  "_honox-island-B5NB4eTF.js": {
-    "file": "static/honox-island-B5NB4eTF.js",
+  "_honox-island--wkuCnlB.js": {
+    "file": "static/honox-island--wkuCnlB.js",
     "name": "honox-island",
     "imports": [
       "app/client.ts"
     ]
   },
-  "_index-AjTEzyjf.js": {
-    "file": "static/index-AjTEzyjf.js",
+  "_index-BqqDKobB.js": {
+    "file": "static/index-BqqDKobB.js",
     "name": "index"
   },
   "app/client.ts": {
-    "file": "static/client-COZBdi2z.js",
+    "file": "static/client-CKauAwFJ.js",
     "name": "client",
     "src": "app/client.ts",
     "isEntry": true,
@@ -24,35 +24,35 @@
     ]
   },
   "app/islands/CollapsibleSection.tsx": {
-    "file": "static/CollapsibleSection-yBx8AtQb.js",
+    "file": "static/CollapsibleSection-CsVm67Jc.js",
     "name": "CollapsibleSection",
     "src": "app/islands/CollapsibleSection.tsx",
     "isDynamicEntry": true,
     "imports": [
       "app/client.ts",
-      "_honox-island-B5NB4eTF.js",
-      "_index-AjTEzyjf.js"
+      "_honox-island--wkuCnlB.js",
+      "_index-BqqDKobB.js"
     ]
   },
   "app/islands/DownloadSection.tsx": {
-    "file": "static/DownloadSection-DTiRuqox.js",
+    "file": "static/DownloadSection-C_gb-ZYG.js",
     "name": "DownloadSection",
     "src": "app/islands/DownloadSection.tsx",
     "isDynamicEntry": true,
     "imports": [
       "app/client.ts",
-      "_honox-island-B5NB4eTF.js"
+      "_honox-island--wkuCnlB.js"
     ]
   },
   "app/islands/SectionGroup.tsx": {
-    "file": "static/SectionGroup-DVSscc-T.js",
+    "file": "static/SectionGroup-BT4faFUw.js",
     "name": "SectionGroup",
     "src": "app/islands/SectionGroup.tsx",
     "isDynamicEntry": true,
     "imports": [
       "app/client.ts",
-      "_honox-island-B5NB4eTF.js",
-      "_index-AjTEzyjf.js"
+      "_honox-island--wkuCnlB.js",
+      "_index-BqqDKobB.js"
     ]
   },
   "app/style.css": {
@@ -61,7 +61,7 @@
     "isEntry": true
   },
   "node_modules/honox/dist/client/runtime.js": {
-    "file": "static/runtime-Czzqzk0t.js",
+    "file": "static/runtime-CZnNX8Z0.js",
     "name": "runtime",
     "src": "node_modules/honox/dist/client/runtime.js",
     "isDynamicEntry": true,
