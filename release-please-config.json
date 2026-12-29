@@ -1,0 +1,25 @@
+{
+	"$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+	"bootstrap-sha": "fdfb88e33e43d6ffc2915ed968a463ba2faa089b",
+	"packages": {
+		".": {
+			"release-type": "node",
+			"include-component-in-tag": false,
+			"bump-minor-pre-major": true,
+			"initial-version": "0.1.0",
+			"changelog-sections": [
+				{ "type": "feat", "section": "機能追加" },
+				{ "type": "fix", "section": "バグ修正" },
+				{ "type": "perf", "section": "パフォーマンス改善" },
+				{ "type": "revert", "section": "取り消し" },
+				{ "type": "build", "section": "ビルド・依存関係" },
+				{ "type": "docs", "section": "ドキュメント" },
+				{ "type": "chore", "section": "その他", "hidden": true },
+				{ "type": "style", "section": "スタイル", "hidden": true },
+				{ "type": "refactor", "section": "リファクタリング", "hidden": true },
+				{ "type": "test", "section": "テスト", "hidden": true },
+				{ "type": "ci", "section": "CI", "hidden": true }
+			]
+		}
+	}
+}
