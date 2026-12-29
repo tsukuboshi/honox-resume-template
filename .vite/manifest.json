@@ -1,6 +1,6 @@
 {
-  "_honox-island-Buj6srEs.js": {
-    "file": "static/honox-island-Buj6srEs.js",
+  "_honox-island-B5NB4eTF.js": {
+    "file": "static/honox-island-B5NB4eTF.js",
     "name": "honox-island",
     "imports": [
       "app/client.ts"
@@ -11,7 +11,7 @@
     "name": "index"
   },
   "app/client.ts": {
-    "file": "static/client-C-ml_2KC.js",
+    "file": "static/client-COZBdi2z.js",
     "name": "client",
     "src": "app/client.ts",
     "isEntry": true,
@@ -24,44 +24,44 @@
     ]
   },
   "app/islands/CollapsibleSection.tsx": {
-    "file": "static/CollapsibleSection-4cJguJuJ.js",
+    "file": "static/CollapsibleSection-yBx8AtQb.js",
     "name": "CollapsibleSection",
     "src": "app/islands/CollapsibleSection.tsx",
     "isDynamicEntry": true,
     "imports": [
       "app/client.ts",
-      "_honox-island-Buj6srEs.js",
+      "_honox-island-B5NB4eTF.js",
       "_index-AjTEzyjf.js"
     ]
   },
   "app/islands/DownloadSection.tsx": {
-    "file": "static/DownloadSection-Mt3Zfc3d.js",
+    "file": "static/DownloadSection-DTiRuqox.js",
     "name": "DownloadSection",
     "src": "app/islands/DownloadSection.tsx",
     "isDynamicEntry": true,
     "imports": [
       "app/client.ts",
-      "_honox-island-Buj6srEs.js"
+      "_honox-island-B5NB4eTF.js"
     ]
   },
   "app/islands/SectionGroup.tsx": {
-    "file": "static/SectionGroup-B7Q9gvtg.js",
+    "file": "static/SectionGroup-DVSscc-T.js",
     "name": "SectionGroup",
     "src": "app/islands/SectionGroup.tsx",
     "isDynamicEntry": true,
     "imports": [
       "app/client.ts",
-      "_honox-island-Buj6srEs.js",
+      "_honox-island-B5NB4eTF.js",
       "_index-AjTEzyjf.js"
     ]
   },
   "app/style.css": {
-    "file": "static/style-Dv8O0o5u.css",
+    "file": "static/style-r3P0Jr5R.css",
     "src": "app/style.css",
     "isEntry": true
   },
   "node_modules/honox/dist/client/runtime.js": {
-    "file": "static/runtime-DvgRS7ou.js",
+    "file": "static/runtime-Czzqzk0t.js",
     "name": "runtime",
     "src": "node_modules/honox/dist/client/runtime.js",
     "isDynamicEntry": true,
