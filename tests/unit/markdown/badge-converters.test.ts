@@ -124,6 +124,19 @@ describe("convertAccountLinksToShieldsBadges", () => {
 		},
 	);
 
+	test.prop([fc.constantFrom(...profilePrefixes), usernameArb, usernameArb])(
+		"バッジのユーザー名はリンクテキストではなく URL から取る",
+		(prefix, user, textUser) => {
+			const url = `${prefix}${user}`;
+			const text = `${prefix.replace(/^https:\/\//, "")}${textUser}`;
+			const html = convertAccountLinksToShieldsBadges(`[${text}](${url})`);
+			const label = decodeURIComponent(
+				html.match(/img\.shields\.io\/badge\/([^?]+)-[^-?]+\?/)?.[1] ?? "",
+			);
+			expect(label.endsWith(`-@${user}`)).toBe(true);
+		},
+	);
+
 	test("GitHub のプロフィールを shields.io のバッジに変換する", () => {
 		expect(
 			convertAccountLinksToShieldsBadges(

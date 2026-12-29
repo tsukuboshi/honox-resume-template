@@ -117,7 +117,7 @@ export function convertAccountLinksToShieldsBadges(
 					return match;
 				}
 
-				const usernameMatch = match.match(config.usernameRegex);
+				const usernameMatch = originalUrl.match(config.usernameRegex);
 				const username = usernameMatch ? usernameMatch[1] : "";
 
 				if (username) {
