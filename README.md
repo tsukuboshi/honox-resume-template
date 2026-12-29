@@ -57,6 +57,22 @@ npm run build:pdf
 npm run build:pdf:compact
 ```
 
+4. 以下コマンドで型チェックとテストを実行可能
+
+```bash
+# 型チェック
+npm run typecheck
+
+# 単体テスト
+npm test
+
+# 単体テスト（カバレッジ計測付き、閾値90%）
+npm run test:coverage
+
+# ビルド成果物の検証（事前に npm run build を実行）
+npm run test:build
+```
+
 ## テンプレートリポジトリ追従手順
 
 テンプレートリポジトリの更新をfork後も取り込みたい場合は、以下手順を実施してください。  
