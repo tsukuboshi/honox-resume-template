@@ -34,6 +34,25 @@ describe("convertSlideToEmbed", () => {
 		},
 	);
 
+	test.prop([titleArb, idArb, fc.stringMatching(/^[a-zA-Z0-9]{0,4}$/)])(
+		"Docswell は /embed で始まるパスだけを埋め込む",
+		(title, id, rest) => {
+			fc.pre(!`embe${rest}`.startsWith("embed"));
+			const content = `- [${title}](https://www.docswell.com/slide/${id}/embe${rest})`;
+			expect(convertSlideToEmbed(content)).toBe(content);
+		},
+	);
+
+	test.prop([titleArb, idArb, fc.constantFrom("", "?page=2", "/")])(
+		"Docswell の /embed の URL は後ろに何があっても埋め込む",
+		(title, id, rest) => {
+			const url = `https://www.docswell.com/slide/${id}/embed${rest}`;
+			expect(convertSlideToEmbed(`- [${title}](${url})`)).toContain(
+				`src="${url}"`,
+			);
+		},
+	);
+
 	test("SpeakerDeck のリンクを iframe に変換しタイトルの接尾辞を外す", () => {
 		const html = convertSlideToEmbed(
 			"- [CI/CD構成解説 - Speaker Deck](https://speakerdeck.com/player/abc123)",

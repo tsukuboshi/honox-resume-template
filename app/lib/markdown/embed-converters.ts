@@ -1,9 +1,9 @@
 export function convertSlideToEmbed(content: string): string {
 	// スライド共有サービスのリンクパターンを検出:
 	// "- [タイトル](https://speakerdeck.com/player/SLIDE_ID)"
-	// "- [タイトル](https://www.docswell.com/slide/SLIDE_ID/embed?)"
+	// "- [タイトル](https://www.docswell.com/slide/SLIDE_ID/embed)"
 	const slidePattern =
-		/- \[([^\]]+)\]\((https:\/\/(?:speakerdeck\.com\/player\/|www\.docswell\.com\/slide\/[^/]+\/embed?)[^)]+)\)/g;
+		/- \[([^\]]+)\]\((https:\/\/(?:speakerdeck\.com\/player\/[^)]+|www\.docswell\.com\/slide\/[^/]+\/embed[^)]*))\)/g;
 
 	return content.replace(slidePattern, (_match, title, url) => {
 		let cleanTitle = title;
