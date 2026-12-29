@@ -73,6 +73,18 @@ npm run test:coverage
 npm run test:build
 ```
 
+## リリース
+
+本リポジトリはrelease-pleaseによりバージョン・`CHANGELOG.md`・タグ・GitHub Releaseを自動で作成しています。  
+
+1. コミットメッセージは[Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/)の形式（`feat:`、`fix:`、`docs:`など）で記述
+2. CHANGELOGに載る種別（`feat`・`fix`・`perf`・`revert`・`build`・`docs`）のコミットがmainブランチにマージされると、GitHub ActionsによりリリースPRが作成・更新される
+3. リリースPRをマージすると、`CHANGELOG.md`と`package.json`のバージョンが更新され、タグ（`v0.1.0`など）とGitHub Releaseが作成される
+
+※`chore`・`style`・`refactor`・`test`・`ci`のコミットだけではリリースPRは作成されません。  
+※リリースPRはマージするまでリリースされないため、複数の変更をためてからまとめてリリースすることも可能です。  
+※版番号を指定したい場合は、コミットメッセージの末尾に空行を挟んでフッターとして`Release-As: x.y.z`を記述すると、その版でリリースされます。  
+
 ## テンプレートリポジトリ追従手順
 
 テンプレートリポジトリの更新をfork後も取り込みたい場合は、以下手順を実施してください。  
@@ -88,9 +100,16 @@ git remote add upstream https://github.com/tsukuboshi/honox-resume-template.git
 2. テンプレートリポジトリが更新された際に、以下コマンドでfork後のリポジトリに更新後コミットを取り込み可能
 
 ```bash
-git fetch upstream
-git checkout main
+git fetch upstream --tags
+git switch main
 git merge upstream/main
+```
+
+3. 最新のmainではなくリリース済みのバージョンを取り込みたい場合は、以下のようにタグを指定して取り込み可能  
+   リリース済みのバージョンは[Releases](https://github.com/tsukuboshi/honox-resume-template/releases)から確認できます。  
+
+```bash
+git merge v0.1.0
 ```
 
 ※fork後リポジトリで`public/README.md`以外のファイルを変更しコミットした後にこの手順を実施すると、コンフリクトが発生する恐れがあるためご注意ください。  
