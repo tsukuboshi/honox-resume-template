@@ -13,7 +13,8 @@
 			"!**/.hono",
 			"!**/.wrangler",
 			"!**/node_modules",
-			"!app/style.css"
+			"!app/style.css",
+			"!.release-please-manifest.json"
 		]
 	},
 	"formatter": {
