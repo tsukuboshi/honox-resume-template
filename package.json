@@ -10,7 +10,10 @@
 		"lint": "biome lint .",
 		"format": "biome format --write .",
 		"check": "biome check --write .",
-		"typecheck": "tsc --noEmit"
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run --project unit",
+		"test:coverage": "vitest run --project unit --coverage",
+		"test:build": "vitest run --project build"
 	},
 	"private": true,
 	"engines": {
@@ -25,13 +28,17 @@
 	"devDependencies": {
 		"@biomejs/biome": "2.4.15",
 		"@cloudflare/workers-types": "^5.20261217.1",
+		"@fast-check/vitest": "^0.6.2",
 		"@hono/vite-build": "^1.13.0",
 		"@hono/vite-dev-server": "^0.18.2",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^24.19.5",
+		"@vitest/coverage-v8": "^5.1.2",
+		"fast-check": "^5.0.1",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^7.1.2",
 		"vite": "^6.4.6",
+		"vitest": "^5.1.2",
 		"wrangler": "^4.176.0"
 	},
 	"overrides": {
