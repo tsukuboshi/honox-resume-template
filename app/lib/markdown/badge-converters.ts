@@ -18,13 +18,13 @@ export function isAccountProfileUrl(url: string): boolean {
 	}
 
 	const profilePatterns = [
-		/https?:\/\/dev\.classmethod\.jp\/author\/[a-zA-Z0-9_-]+$/,
-		/https?:\/\/github\.com\/[a-zA-Z0-9_-]+$/,
-		/https?:\/\/zenn\.dev\/[a-zA-Z0-9_-]+$/,
-		/https?:\/\/speakerdeck\.com\/[a-zA-Z0-9_-]+$/,
-		/https?:\/\/x\.com\/[a-zA-Z0-9_-]+$/,
-		/https?:\/\/qiita\.com\/[a-zA-Z0-9_-]+$/,
-		/https?:\/\/www\.docswell\.com\/user\/[a-zA-Z0-9_-]+$/,
+		/^https?:\/\/dev\.classmethod\.jp\/author\/[a-zA-Z0-9_-]+$/,
+		/^https?:\/\/github\.com\/[a-zA-Z0-9_-]+$/,
+		/^https?:\/\/zenn\.dev\/[a-zA-Z0-9_-]+$/,
+		/^https?:\/\/speakerdeck\.com\/[a-zA-Z0-9_-]+$/,
+		/^https?:\/\/x\.com\/[a-zA-Z0-9_-]+$/,
+		/^https?:\/\/qiita\.com\/[a-zA-Z0-9_-]+$/,
+		/^https?:\/\/www\.docswell\.com\/user\/[a-zA-Z0-9_-]+$/,
 	];
 
 	return profilePatterns.some((pattern) => pattern.test(url));
@@ -117,7 +117,7 @@ export function convertAccountLinksToShieldsBadges(
 					return match;
 				}
 
-				const usernameMatch = match.match(config.usernameRegex);
+				const usernameMatch = originalUrl.match(config.usernameRegex);
 				const username = usernameMatch ? usernameMatch[1] : "";
 
 				if (username) {

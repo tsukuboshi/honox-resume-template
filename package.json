@@ -9,7 +9,11 @@
 		"build:pdf:compact": "md-to-pdf public/README.md --launch-options '{ \"args\": [\"--no-sandbox\"] }' --pdf-options '{ \"format\": \"A4\", \"margin\": { \"top\": \"10mm\", \"right\": \"10mm\", \"bottom\": \"10mm\", \"left\": \"10mm\" }, \"scale\": 0.8 }' --css 'body { font-family: \"Noto Sans CJK JP\", sans-serif; font-size: 11px; line-height: 1.3; } body :lang(en) { font-size: 10px; } h2 { margin-top: 10px; margin-bottom: 5px; } h3 { margin-top: 8px; margin-bottom: 4px; } p, ul, ol { margin-top: 4px; margin-bottom: 4px; } code { font-size: 10px; } code:lang(en) { font-size: 10px; } table { font-size: 10px; } pre { font-size: 10px; padding: 5px; margin: 5px 0; }'",
 		"lint": "biome lint .",
 		"format": "biome format --write .",
-		"check": "biome check --write ."
+		"check": "biome check --write .",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run --project unit",
+		"test:coverage": "vitest run --project unit --coverage",
+		"test:build": "vitest run --project build"
 	},
 	"private": true,
 	"engines": {
@@ -24,12 +28,17 @@
 	"devDependencies": {
 		"@biomejs/biome": "2.4.15",
 		"@cloudflare/workers-types": "^5.20261217.1",
+		"@fast-check/vitest": "^0.6.2",
 		"@hono/vite-build": "^1.13.0",
 		"@hono/vite-dev-server": "^0.18.2",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^24.19.5",
+		"@vitest/coverage-v8": "^5.1.2",
+		"fast-check": "^5.0.1",
 		"tailwindcss": "^4.3.5",
+		"typescript": "^7.1.2",
 		"vite": "^6.4.6",
+		"vitest": "^5.1.2",
 		"wrangler": "^4.176.0"
 	},
 	"overrides": {
@@ -37,6 +46,9 @@
 		"brace-expansion@1": "1.1.22",
 		"@hono/node-server": "2.1.13",
 		"minimatch@9": "11.0.18",
-		"zod@3": "4.6.7"
+		"zod@3": "4.6.7",
+		"precinct": {
+			"typescript": "5.9.3"
+		}
 	}
 }

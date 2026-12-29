@@ -1,9 +1,9 @@
 export function convertSlideToEmbed(content: string): string {
 	// スライド共有サービスのリンクパターンを検出:
 	// "- [タイトル](https://speakerdeck.com/player/SLIDE_ID)"
-	// "- [タイトル](https://www.docswell.com/slide/SLIDE_ID/embed?)"
+	// "- [タイトル](https://www.docswell.com/slide/SLIDE_ID/embed)"
 	const slidePattern =
-		/- \[([^\]]+)\]\((https:\/\/(?:speakerdeck\.com\/player\/|www\.docswell\.com\/slide\/[^/]+\/embed?)[^)]+)\)/g;
+		/- \[([^\]]+)\]\((https:\/\/(?:speakerdeck\.com\/player\/[^)]+|www\.docswell\.com\/slide\/[^/]+\/embed[^)]*))\)/g;
 
 	return content.replace(slidePattern, (_match, title, url) => {
 		let cleanTitle = title;
@@ -13,7 +13,7 @@ export function convertSlideToEmbed(content: string): string {
 		if (url.includes("speakerdeck.com")) {
 			cleanTitle = title.replace(/\s*\\?\s*-\s*Speaker\s*Deck\s*$/i, "");
 			className = "speakerdeck-iframe";
-		} else if (url.includes("docswell.com")) {
+		} else {
 			cleanTitle = title.replace(/\s*\|\s*ドクセル\s*$/i, "");
 			className = "docswell-iframe";
 		}

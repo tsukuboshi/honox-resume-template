@@ -101,39 +101,37 @@ export function convertTableToHtml(content: string): string {
 				.map((cell) => cell.trim())
 				.filter((cell) => cell);
 
-			if (lines[i + 1].includes("---")) {
-				htmlContent +=
-					'<div class="overflow-x-auto my-4"><table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-sm"><thead class="bg-gray-50"><tr>';
+			htmlContent +=
+				'<div class="overflow-x-auto my-4"><table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-sm"><thead class="bg-gray-50"><tr>';
 
-				headerRow.forEach((header) => {
-					htmlContent += `<th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200">${processContent(
-						header,
-					)}</th>`;
-				});
+			headerRow.forEach((header) => {
+				htmlContent += `<th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider border-b border-gray-200">${processContent(
+					header,
+				)}</th>`;
+			});
 
-				htmlContent += '</tr></thead><tbody class="divide-y divide-gray-200">';
-				i += 2;
+			htmlContent += '</tr></thead><tbody class="divide-y divide-gray-200">';
+			i += 2;
 
-				while (i < lines.length && lines[i].trim().includes("|")) {
-					const dataRow = lines[i]
-						.trim()
-						.split("|")
-						.map((cell) => cell.trim())
-						.filter((cell) => cell);
-					if (dataRow.length > 0) {
-						htmlContent += '<tr class="hover:bg-gray-50">';
-						dataRow.forEach((cell) => {
-							htmlContent += `<td class="px-4 py-3 text-sm text-gray-900 border-b border-gray-200">${processContent(
-								cell,
-							)}</td>`;
-						});
-						htmlContent += "</tr>";
-					}
-					i++;
+			while (i < lines.length && lines[i].trim().includes("|")) {
+				const dataRow = lines[i]
+					.trim()
+					.split("|")
+					.map((cell) => cell.trim())
+					.filter((cell) => cell);
+				if (dataRow.length > 0) {
+					htmlContent += '<tr class="hover:bg-gray-50">';
+					dataRow.forEach((cell) => {
+						htmlContent += `<td class="px-4 py-3 text-sm text-gray-900 border-b border-gray-200">${processContent(
+							cell,
+						)}</td>`;
+					});
+					htmlContent += "</tr>";
 				}
-				htmlContent += "</tbody></table></div>";
-				continue;
+				i++;
 			}
+			htmlContent += "</tbody></table></div>";
+			continue;
 		}
 
 		if (currentLine) {
