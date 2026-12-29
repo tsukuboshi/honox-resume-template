@@ -70,6 +70,17 @@ describe("isAccountProfileUrl", () => {
 	});
 });
 
+describe("isAccountProfileUrl（他ドメインに埋め込まれた URL）", () => {
+	test.prop([profileUrlArb])(
+		"対応外のドメインの URL がクエリにプロフィール URL を含んでも false",
+		(profileUrl) => {
+			expect(
+				isAccountProfileUrl(`https://example.com/?redirect=${profileUrl}`),
+			).toBe(false);
+		},
+	);
+});
+
 describe("hasAccountProfileUrls", () => {
 	test.prop([fc.string()])("任意の文字列で例外を投げない", (content) => {
 		expect(() => hasAccountProfileUrls(content)).not.toThrow();
