@@ -73,15 +73,13 @@ export function parseMarkdownSimple(markdown: string): MarkdownSection[] {
 			// コンテンツを現在のセクションに追加
 			currentSection.content += `${line}\n`;
 		} else {
-			// 最初のヘッディング前のコンテンツ
-			if (sections.length === 0) {
-				currentSection = {
-					title: "",
-					content: `${line}\n`,
-					level: 0,
-					id: "intro",
-				};
-			}
+			// 最初のヘッディング前のコンテンツ（currentSection が null なのは最初の見出しより前だけ）
+			currentSection = {
+				title: "",
+				content: `${line}\n`,
+				level: 0,
+				id: "intro",
+			};
 		}
 	}
 
